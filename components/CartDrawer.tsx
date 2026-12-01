@@ -66,9 +66,10 @@ export default function CartDrawer() {
         {!checkingOut && cart.items.length > 0 && (
           <div className="lith-drawer__footer">
             <div className="lith-drawer__total">
-              <span>Total</span>
+              <span>Produtos</span>
               <span>R$ {cart.total.toFixed(2).replace(".", ",")}</span>
             </div>
+            <p className="lith-drawer__hint">O frete é calculado pelo CEP no próximo passo.</p>
             <button className="lith-btn lith-btn--primary lith-btn--block" onClick={() => setCheckingOut(true)}>
               Finalizar compra
             </button>

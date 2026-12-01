@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/admin/time", label: "Time" },
   { href: "/admin/sobre", label: "Sobre nós" },
   { href: "/admin/pedidos", label: "Pedidos" },
+  { href: "/admin/frete", label: "Frete" },
 ];
 
 export default function AdminNav() {

@@ -258,3 +258,135 @@
 .lith-admin-status--rejected,
 .lith-admin-status--cancelled { background: rgba(244, 63, 94, 0.15); color: var(--rose); }
 
+/* ---- Pedidos ---------------------------------------------------------- */
+
+a.lith-admin-row {
+  color: inherit;
+}
+
+a.lith-admin-row:hover {
+  border-color: var(--violet);
+}
+
+.lith-admin-row__badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.lith-admin-status--ship-new { background: rgba(250, 204, 21, 0.15); color: var(--amber); }
+.lith-admin-status--ship-preparing { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
+.lith-admin-status--ship-shipped { background: rgba(34, 211, 238, 0.15); color: #67e8f9; }
+.lith-admin-status--ship-delivered { background: rgba(52, 211, 153, 0.15); color: #34d399; }
+
+.lith-admin-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.lith-admin-tabs a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.lith-admin-tabs a[aria-current="page"] {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--violet);
+}
+
+.lith-admin-tabs span {
+  margin-left: 4px;
+  opacity: 0.7;
+}
+
+.lith-admin-back {
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.lith-admin-back a,
+.lith-admin-panel a {
+  color: #c4b5fd;
+}
+
+.lith-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lith-admin-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.lith-admin-panel h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+
+.lith-admin-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 20px;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.lith-admin-dl dt {
+  color: var(--text-muted);
+}
+
+.lith-admin-dl dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lith-admin-address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+
+.lith-order-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.lith-order-actions__ship {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.lith-order-actions__ship .lith-form-group {
+  margin: 0;
+  flex: 1;
+  min-width: 220px;
+}
+
+.lith-order-actions__row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .lith-admin-grid {
+    grid-template-columns: 1fr;
+  }
+}

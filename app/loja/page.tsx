@@ -31,7 +31,7 @@ export default async function LojaPage() {
         <div className="lith-container">
           <div className="lith-section__head">
             <h1 className="lith-heading">Loja</h1>
-            <p>Quadrinhos direto de quem produz, com pagamento por Pix ou cartão. Os livros são vendidos na Amazon.</p>
+            <p>Quadrinhos direto de quem produz, com pagamento por Pix ou cartão. Os livros são vendidos na Amazon. Já comprou? <a className="lith-link" href="/pedido">Acompanhe seu pedido</a>.</p>
           </div>
           <StoreGrid
             works={works.map((w) => ({

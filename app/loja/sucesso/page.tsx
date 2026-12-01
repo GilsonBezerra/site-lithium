@@ -13,7 +13,10 @@ export default function SucessoPage() {
           <p className="lith-lede" style={{ margin: "0 auto 32px" }}>
             Você vai receber a confirmação por e-mail. Qualquer dúvida, fale com a gente pelo contato do site.
           </p>
-          <Link href="/loja" className="lith-btn lith-btn--primary">
+          <Link href="/pedido" className="lith-btn lith-btn--primary" style={{ marginRight: 12 }}>
+            Acompanhar pedido
+          </Link>
+          <Link href="/loja" className="lith-btn lith-btn--ghost">
             Voltar pra loja
           </Link>
         </div>

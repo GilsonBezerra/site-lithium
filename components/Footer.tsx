@@ -19,6 +19,7 @@ export default function Footer() {
               <li><Link href="/#em-breve">Em breve</Link></li>
               <li><Link href="/#catalogo">Catálogo</Link></li>
               <li><Link href="/loja">Loja</Link></li>
+              <li><Link href="/pedido">Acompanhar pedido</Link></li>
             </ul>
           </div>
           <div>

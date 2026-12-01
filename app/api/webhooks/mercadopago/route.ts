@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Payment } from "mercadopago";
 import { mpClient } from "@/lib/mercadopago";
 import { prisma } from "@/lib/prisma";
+import { sendOrderConfirmation } from "@/lib/order-mail";
 
 function verifySignature(timestamp: string | null, signature: string | null, requestId: string | null, dataId: string | null): boolean {
   if (!timestamp || !signature || !dataId) return false;
@@ -61,6 +62,8 @@ export async function POST(req: NextRequest) {
       where: { id: orderId },
       data: { status: nextStatus, mpPaymentId: String(result.id) },
     });
+
+    if (nextStatus === "APPROVED") await sendOrderConfirmation(orderId);
 
     return NextResponse.json({ ok: true });
   } catch (err) {

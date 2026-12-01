@@ -26,6 +26,15 @@ enum OrderStatus {
   CANCELLED
 }
 
+// Etapa do envio, separada do pagamento (Order.status). Só anda depois
+// que o pagamento é aprovado.
+enum FulfillmentStatus {
+  NEW
+  PREPARING
+  SHIPPED
+  DELIVERED
+}
+
 enum PaymentMethod {
   PIX
   CREDIT_CARD
@@ -72,6 +81,29 @@ model Order {
   payerEmail     String
   amount         Decimal        @db.Decimal(10, 2)
   items          OrderItem[]
+
+  // Código curto que o cliente usa para acompanhar o pedido (ex.: LI-7K2Q9M).
+  // Opcional só porque os pedidos antigos não têm.
+  code           String?            @unique
+  customerName   String?
+  customerPhone  String?
+  shipZip        String?
+  shipStreet     String?
+  shipNumber     String?
+  shipComplement String?
+  shipDistrict   String?
+  shipCity       String?
+  shipState      String?
+  shippingCost   Decimal?           @db.Decimal(10, 2)
+  fulfillment    FulfillmentStatus  @default(NEW)
+  trackingCode   String?
+  shippedAt      DateTime?
+  deliveredAt    DateTime?
+  adminNote      String?
+  // Marca o envio do e-mail de confirmação, para o cartão (resposta
+  // imediata) e o webhook não mandarem duas vezes.
+  confirmationSentAt DateTime?
+
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
 
@@ -130,4 +162,12 @@ model Admin {
   name         String
   email        String @unique
   passwordHash String
+}
+
+// Frete fixo por região do Brasil, editável no painel. Região sem linha
+// aqui usa o valor padrão de lib/shipping.ts.
+model ShippingRate {
+  region    String   @id
+  price     Decimal  @db.Decimal(10, 2)
+  updatedAt DateTime @updatedAt
 }

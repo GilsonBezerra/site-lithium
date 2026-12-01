@@ -3,6 +3,7 @@ import { Payment } from "mercadopago";
 import { mpClient } from "@/lib/mercadopago";
 import { prisma } from "@/lib/prisma";
 import { PIX_ENABLED } from "@/lib/payment-config";
+import { sendOrderConfirmation } from "@/lib/order-mail";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -53,6 +54,7 @@ export async function POST(req: NextRequest) {
       orderId: order.id,
       pixQrCode: result.point_of_interaction?.transaction_data?.qr_code,
       pixQrCodeBase64: result.point_of_interaction?.transaction_data?.qr_code_base64,
+      code: order.code,
     });
   }
 
@@ -89,5 +91,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Pagamento recusado. Tente outro cartão." }, { status: 402 });
   }
 
-  return NextResponse.json({ status: result.status, orderId: order.id });
+  if (result.status === "approved") await sendOrderConfirmation(order.id);
+
+  return NextResponse.json({ status: result.status, orderId: order.id, code: order.code });
 }
