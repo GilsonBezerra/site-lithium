@@ -82,8 +82,10 @@ model OrderItem {
   id        String  @id @default(cuid())
   orderId   String
   order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  workId    String
-  work      Work    @relation(fields: [workId], references: [id])
+  // Opcional: excluir uma obra não pode apagar o histórico de vendas.
+  // O item guarda título e preço da época, então o pedido continua legível.
+  workId    String?
+  work      Work?   @relation(fields: [workId], references: [id], onDelete: SetNull)
   title     String
   unitPrice Decimal @db.Decimal(10, 2)
   quantity  Int     @default(1)

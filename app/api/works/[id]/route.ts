@@ -81,6 +81,14 @@ export async function DELETE(_req: NextRequest, { params }: { params: { id: stri
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
 
-  await prisma.work.delete({ where: { id: params.id } });
+  try {
+    await prisma.work.delete({ where: { id: params.id } });
+  } catch (err) {
+    console.error("Falha ao excluir obra", params.id, err);
+    return NextResponse.json(
+      { error: "Não foi possível excluir a obra. Tente de novo ou fale com o suporte." },
+      { status: 500 }
+    );
+  }
   return NextResponse.json({ ok: true });
 }

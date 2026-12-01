@@ -11,7 +11,8 @@ export default function DeleteButton({ endpoint, confirmText }: { endpoint: stri
     if (res.ok) {
       router.refresh();
     } else {
-      alert("Não foi possível excluir. Tente novamente.");
+      const data = await res.json().catch(() => ({}));
+      alert(data.error || "Não foi possível excluir. Tente novamente.");
     }
   }
 
