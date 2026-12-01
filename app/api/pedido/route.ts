@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   );
   if (!code || !email) return notFound;
 
-  const order = await prisma.order.findUnique({ where: { code }, include: { items: true } });
+  const order = await prisma.order.findFirst({ where: { code }, include: { items: true } });
   if (!order || order.payerEmail.trim().toLowerCase() !== email) return notFound;
 
   return NextResponse.json({

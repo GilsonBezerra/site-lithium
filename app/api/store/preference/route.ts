@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Prisma } from "@prisma/client";
 import { Preference } from "mercadopago";
 import { mpClient } from "@/lib/mercadopago";
 import { prisma } from "@/lib/prisma";
@@ -71,43 +70,38 @@ export async function POST(req: NextRequest) {
   const subtotal = lines.reduce((sum, l) => sum + Number(l.work.price) * l.quantity, 0);
   const amount = Math.round((subtotal + shippingCost) * 100) / 100;
 
-  // Código único; numa colisão (raríssima) tenta de novo.
-  let order: Awaited<ReturnType<typeof prisma.order.create>> | null = null;
-  for (let attempt = 0; attempt < 5 && !order; attempt++) {
-    try {
-      order = await prisma.order.create({
-        data: {
-          code: generateOrderCode(),
-          payerEmail: email,
-          customerName: name,
-          customerPhone: phone,
-          shipZip: zip,
-          shipStreet: ship.street,
-          shipNumber: ship.number,
-          shipComplement: ship.complement || null,
-          shipDistrict: ship.district,
-          shipCity: ship.city,
-          shipState: ship.state,
-          shippingCost,
-          amount,
-          status: "PENDING",
-          items: {
-            create: lines.map((l) => ({
-              workId: l.work.id,
-              title: l.work.title,
-              unitPrice: l.work.price!,
-              quantity: l.quantity,
-            })),
-          },
-        },
-      });
-    } catch (err) {
-      if (!(err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002")) throw err;
-    }
+  // Código que ainda não existe; numa colisão (raríssima) sorteia outro.
+  let code = generateOrderCode();
+  for (let attempt = 0; attempt < 5 && (await prisma.order.findFirst({ where: { code }, select: { id: true } })); attempt++) {
+    code = generateOrderCode();
   }
-  if (!order) {
-    return NextResponse.json({ error: "Não foi possível criar o pedido. Tente novamente." }, { status: 500 });
-  }
+
+  const order = await prisma.order.create({
+    data: {
+      code,
+      payerEmail: email,
+      customerName: name,
+      customerPhone: phone,
+      shipZip: zip,
+      shipStreet: ship.street,
+      shipNumber: ship.number,
+      shipComplement: ship.complement || null,
+      shipDistrict: ship.district,
+      shipCity: ship.city,
+      shipState: ship.state,
+      shippingCost,
+      amount,
+      status: "PENDING",
+      items: {
+        create: lines.map((l) => ({
+          workId: l.work.id,
+          title: l.work.title,
+          unitPrice: l.work.price!,
+          quantity: l.quantity,
+        })),
+      },
+    },
+  });
 
   try {
     const preference = new Preference(mpClient);
